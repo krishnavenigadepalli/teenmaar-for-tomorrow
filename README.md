@@ -1,1 +1,15 @@
-# teenmaar-for-tomorrow
+# Teenmaar for Tomorrow — Netlify backend
+
+Deploy from a **private GitHub repository**, not Netlify Drop. Upload the contents of this folder to the repository root using GitHub's browser upload interface, keeping the directory structure. Import that repository in Netlify (Add new project → Import existing project). The included netlify.toml sets the build command, publish directory and functions directory. Netlify Database is provisioned via @netlify/database and the SQL migration during a Git build, on supported credit-based plans. If necessary create it in Data & Storage → Database first. See https://docs.netlify.com/build/data-and-storage/netlify-database/getting-started/ .
+
+In Netlify project environment variables (Functions scope, production context), set:
+- ADMIN_PASSWORD: a unique randomly generated password at least 16 characters long.
+- RESEND_API_KEY: server-only key from Resend.
+- EMAIL_FROM: verified sender, e.g. `Teenmaar <events@your-owned-domain.com>`; verify domain DNS in Resend first.
+Never upload these secrets to GitHub or public HTML. Redeploy after configuring.
+
+Open /admin.html, sign in, check that the list loads. Registration is CLOSED by default. Open it only after validating the QR recipient, guardian consent process and disclaimer with U&I, and testing the complete workflow in a private test deployment/database. Use a test QR or controlled payment during testing. Verify email delivery to an actual inbox; provider acceptance is not proof of delivery. Close registrations after testing and remove test records using the database console before launching (do not delete real records). If email fails, approval persists and the admin can resend. If a function terminates while email status is Sending, inspect provider logs before resetting the status to Failed in the database console.
+
+Capacity is 60, including pending payments and 15-minute reservations. Reservations are created before QR display and expire if no claim is submitted; late payments need manual reconciliation. Do not pay again if submission fails. The static QR cannot validate payment or enforce the amount. Without UTR, manually match payer and payment time, and never approve ambiguous claims. A malicious user can reserve slots; monitor the queue. No public contact has been supplied; arrange an offline support channel before opening. The minor checkbox is a self-attestation, not verified guardian consent; obtain actual guardian permission before admitting minors. Delete personal data when no longer needed. Export CSV for attendance. Admin sessions last eight hours, use an HTTPS-only cookie and database-backed login attempt limits. Rotate the password and delete existing admin_sessions if compromised.
+
+Local: `npm install`, `npx netlify-cli@latest login`, `npx netlify-cli@latest link`, then `npx netlify-cli@latest dev` (local database prerequisites may apply). Static UI alone cannot submit registrations. No administrator rights needed for browser-based GitHub/Netlify setup. Monitor credits; free tier is not a guarantee. No live deployment or actual email/database test was performed in the generation environment; syntax checked only.

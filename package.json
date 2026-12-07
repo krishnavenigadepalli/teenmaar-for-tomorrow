@@ -1,0 +1,1 @@
+{"name":"teenmaar-live","private":true,"type":"module","dependencies":{"@netlify/database":"latest"},"engines":{"node":">=22"},"scripts":{"build":"node --check public/app.js && node --check netlify/functions/workshop.mjs"}}
