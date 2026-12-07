@@ -1,0 +1,1 @@
+Capacity reduced to 50. Upload public/admin.html and netlify/functions/workshop.mjs over V4 and redeploy. Existing records are retained; if 50 or more active slots exist, new applicants join the waitlist. No database migration or email changes needed. If deploying from an earlier version, use the complete V5 package and follow the pricing update instructions.

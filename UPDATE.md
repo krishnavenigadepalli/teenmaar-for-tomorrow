@@ -1,0 +1,14 @@
+# Update existing Netlify project
+Keep the existing repository, database and admin password. Upload/overwrite public/app.js, public/public.css, public/admin.html, netlify/functions/workshop.mjs and add netlify/database/migrations/20261207233000_waitlist.sql. Keep the original migration unchanged. Commit all changes together, then verify the deployment/migration in Netlify. The new migration opens registrations once; the admin toggle still works. This site uses real UPI QR; tell testers not to pay unless intentionally making a controlled payment.
+
+Waitlist: pending, confirmed and unexpired reservations occupy capacity; new applicants join waitlist if full or a queue already exists. No QR is shown. Admin can delete test records (permanent, not a refund); when a slot is free, use Offer spot on the oldest waitlisted entry. Copy the private invitation immediately and send it manually; it expires in 24 hours. Expired invitations remain Awaiting but no longer occupy capacity; manually contact/delete those records as appropriate. Do not share invitation links publicly. Waitlist message is on screen; automatic waitlist email is not implemented. No UTR means manual payer reconciliation remains necessary. No automatic promotion.
+
+## Gmail (Google Apps Script)
+1. Sign in to the Gmail account that should send emails and open https://script.google.com/. Create a project, paste email-setup/Code.gs into Code.gs and save.
+2. Project Settings > Script properties: add EMAIL_SHARED_SECRET with a random secret at least 32 characters long. Do not put it in the code or GitHub.
+3. Deploy > New deployment > Web app. Execute as Me; Who has access: Anyone (not Anyone with Google account). Authorize MailApp permissions. Copy the deployed /exec URL. If organizational policy disallows anonymous web apps, use a personal/dedicated account or another provider.
+4. Netlify project > Environment variables: GMAIL_SCRIPT_URL = deployed /exec URL; GMAIL_SCRIPT_SECRET = same secret; Functions scope, Production context. Redeploy. Existing Resend variables no longer used.
+5. Approve a test registration only after verifying controlled payment or explicitly treating it as test; inspect email status and recipient inbox. Gmail/Apps Script quotas apply (check MailApp remaining quota). Approval persists if email fails; use Resend email action to retry via Gmail. Avoid duplicate email retries if delivery outcome uncertain.
+
+## Tests
+Check admin login, open state, invalid registration, valid reservation, claim, approval and Gmail delivery; test full capacity with synthetic records in an isolated database/preview, waitlist, deleting test entries, FIFO offer and invitation expiry. Syntax checks only; live database migration, browser and Gmail delivery have not been tested here. Do not share publicly until validated and consent/support arrangements are ready.
