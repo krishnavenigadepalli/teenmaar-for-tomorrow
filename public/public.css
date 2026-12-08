@@ -16,3 +16,5 @@ footer a{color:inherit}
   .facts{grid-template-columns:1fr 1fr}
   .fact:nth-child(2){grid-column:auto;grid-row:auto}
 }
+
+.payment-required{border:2px solid #b51e2b;background:#fff0d2;border-radius:12px;padding:18px;margin:18px 0}.payment-required>strong{color:#a01422}.payment-check{display:flex;align-items:flex-start;gap:12px;margin:16px 0}.payment-check input{width:22px;height:22px;flex:0 0 22px;accent-color:#e3262e}.payment-required button:disabled{opacity:.55}#countdown{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}#payment-card[hidden]{display:none}
